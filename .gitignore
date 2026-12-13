@@ -1,0 +1,22 @@
+# Environnements
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build et packaging
+build/
+dist/
+*.egg-info/
+
+# Tests et couverture
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Documentation générée
+docs/_build/
+
+# Éditeurs
+.vscode/
+.idea/

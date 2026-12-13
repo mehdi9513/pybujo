@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pybujo"
+version = "0.1.0"
+description = "Bibliothèque Python pour tenir un Bullet Journal"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+bujo = "bujo.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["bujo*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["bujo"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90
