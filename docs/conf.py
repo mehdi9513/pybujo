@@ -1,0 +1,23 @@
+"""Configuration de la documentation Sphinx."""
+
+import os
+import sys
+
+sys.path.insert(0, os.path.abspath(".."))
+
+project = "pybujo"
+author = "Mehdi, Zakaria, Ilyes"
+release = "0.1.0"
+language = "fr"
+
+extensions = [
+    "sphinx.ext.autodoc",
+    "sphinx.ext.napoleon",
+    "sphinx.ext.viewcode",
+]
+
+autodoc_member_order = "bysource"
+autodoc_typehints = "description"
+
+html_theme = "alabaster"
+exclude_patterns = ["_build"]
