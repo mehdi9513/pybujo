@@ -18,17 +18,6 @@ class EntryNotFoundError(BujoError):
         self.entry_id = entry_id
 
 
-class AmbiguousIdError(BujoError):
-    """Un début d'identifiant correspond à plusieurs entrées."""
-
-    def __init__(self, prefix: str) -> None:
-        """Construit l'erreur à partir du préfixe ambigu."""
-        super().__init__(
-            f"Identifiant ambigu : {prefix} (donnez plus de caractères)"
-        )
-        self.prefix = prefix
-
-
 class EmptyNameError(BujoError):
     """Le nom d'une entrée ou d'une collection est vide."""
 

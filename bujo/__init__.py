@@ -3,7 +3,6 @@
 import logging
 
 from bujo.exceptions import (
-    AmbiguousIdError,
     BujoError,
     CollectionError,
     EmptyNameError,
@@ -22,7 +21,6 @@ __version__ = "0.1.0"
 logging.getLogger("bujo").addHandler(logging.NullHandler())
 
 __all__ = [
-    "AmbiguousIdError",
     "BujoError",
     "CollectionError",
     "EmptyNameError",

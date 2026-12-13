@@ -126,7 +126,7 @@ class Signifier(Enum):      # PRIORITY = "*", INSPIRATION = "!"
 Seule une tâche **à faire** peut changer d'état. Les autres transitions lèvent `InvalidTransitionError`.
 
 Exceptions disponibles dans `bujo.exceptions` (toutes héritent de `BujoError`) :
-`EntryNotFoundError`, `AmbiguousIdError`, `EmptyNameError`, `InvalidDateError`, `InvalidTransitionError`, `InvalidOperationError`, `CollectionError`, `StorageError`.
+`EntryNotFoundError`, `EmptyNameError`, `InvalidDateError`, `InvalidTransitionError`, `InvalidOperationError`, `CollectionError`, `StorageError`.
 
 ### 4.2 Fourni par Zakaria — `bujo.journal`
 
@@ -169,7 +169,7 @@ class Journal:
                         signifier=None) -> Task
     def insert(entry, log) -> None    # utilisé par le rechargement JSON
     # accès
-    def get(entry_id) -> Entry        # un préfixe de 4 caractères ou plus suffit
+    def get(entry_id) -> Entry        # EntryNotFoundError si absent
     def get_task(entry_id) -> Task
     def find_by_name(name) -> list[Entry]
     def log_of(entry_id) -> Log
