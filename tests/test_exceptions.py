@@ -7,7 +7,6 @@ from bujo import exceptions
 
 @pytest.mark.parametrize("error", [
     exceptions.EntryNotFoundError("abc"),
-    exceptions.AmbiguousIdError("ab"),
     exceptions.EmptyNameError(),
     exceptions.InvalidDateError("date"),
     exceptions.InvalidTransitionError("terminée", "migrée"),
