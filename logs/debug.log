@@ -1,34 +1,34 @@
-2026-12-15 20:34:35,119 | INFO     | bujo.journal.journal | Création du DailyLog pour le 2026-12-14.
-2026-12-15 20:34:35,119 | INFO     | bujo.journal.journal | Entrée 'Faire les courses' (17c9d5bd12974631b17f8cf00ac0849f) insérée.
-2026-12-15 20:34:35,119 | INFO     | bujo.journal.journal | Entrée 'Rendre le projet Python' (4824118fbd4f4c3c8458b1b1c71a6ede) insérée.
-2026-12-15 20:34:35,119 | INFO     | bujo.journal.journal | Entrée 'Aller courir' (8b847a4952084bd59a5a4fb3b35a0b48) insérée.
-2026-12-15 20:34:35,119 | INFO     | bujo.journal.journal | Entrée 'Dentiste' (4efb27f6f8e641cdaf6cd22d2e4d8322) insérée.
-2026-12-15 20:34:35,119 | INFO     | bujo.journal.journal | Entrée 'Idée d'appli de révision' (90af55efa69d4242aad8cd766274240b) insérée.
-2026-12-15 20:34:35,119 | INFO     | bujo.journal.journal | Tâche 'Faire les courses' (17c9d5bd12974631b17f8cf00ac0849f) terminée.
-2026-12-15 20:34:35,120 | INFO     | bujo.journal.journal | Tâche 'Aller courir' (8b847a4952084bd59a5a4fb3b35a0b48) abandonnée.
-2026-12-15 20:34:35,120 | INFO     | bujo.journal.journal | Création du DailyLog pour le 2026-12-15.
-2026-12-15 20:34:35,120 | INFO     | bujo.journal.journal | Entrée 'Rendre le projet Python' (6edbd34259c0424aa010cb29e4be014f) insérée.
-2026-12-15 20:34:35,120 | INFO     | bujo.journal.journal | Tâche 'Rendre le projet Python' (4824118fbd4f4c3c8458b1b1c71a6ede) migrée vers 2026-12-15 (nouvel id : 6edbd34259c0424aa010cb29e4be014f).
-2026-12-15 20:34:35,120 | INFO     | bujo.journal.journal | Entrée 'Réserver les vacances' (3d37618c69dc447abc02e828213d878d) insérée.
-2026-12-15 20:34:35,120 | INFO     | bujo.journal.journal | Entrée 'Réserver les vacances' (862f875880224871bfaa2334c844c009) insérée.
-2026-12-15 20:34:35,120 | INFO     | bujo.journal.journal | Tâche 'Réserver les vacances' (3d37618c69dc447abc02e828213d878d) planifiée pour 2027-02 (id : 862f875880224871bfaa2334c844c009).
-2026-12-15 20:34:35,120 | INFO     | bujo.journal.journal | Création du MonthlyLog pour 2026-12.
-2026-12-15 20:34:35,120 | INFO     | bujo.journal.journal | Entrée 'Payer le loyer' (db344ae2cac943ad8181575aa9ef14c0) insérée.
-2026-12-15 20:34:35,120 | INFO     | bujo.journal.journal | Collection 'Lecture' créée.
-2026-12-15 20:34:35,120 | INFO     | bujo.journal.journal | Entrée 'Lire Clean Code' (59c7e7f49b49407783d3ec611d7668ad) insérée.
-2026-12-15 20:34:35,120 | INFO     | bujo.journal.journal | Entrée 'Une note' (e022ec804cdf4e95a43a5af719c18e01) insérée.
-2026-12-15 20:34:35,120 | INFO     | bujo.journal.journal | Entrée 'Déjà faite' (b8cd3872b8a94bce949ec37b6140dcc8) insérée.
-2026-12-15 20:34:35,120 | INFO     | bujo.journal.journal | Tâche 'Déjà faite' (b8cd3872b8a94bce949ec37b6140dcc8) terminée.
-2026-12-15 20:34:35,120 | ERROR    | bujo.journal.journal | Entrée introuvable : identifiant-inconnu
-2026-12-15 20:34:35,120 | ERROR    | bujo.journal.journal | Transition interdite : terminée -> terminée (tâche b8cd3872b8a94bce949ec37b6140dcc8)
-2026-12-15 20:34:35,120 | ERROR    | bujo.journal.journal | L'entrée e022ec804cdf4e95a43a5af719c18e01 (note) n'est pas une tâche.
-2026-12-15 20:34:35,120 | ERROR    | bujo.journal.journal | Migration impossible de 2026-12-15 vers 2026-12-14 (date non postérieure).
-2026-12-15 20:34:35,120 | ERROR    | bujo.journal.journal | Collection introuvable : 'Inexistante'.
-2026-12-15 20:34:35,121 | INFO     | bujo.journal.search | Recherche : 2 résultat(s)
-2026-12-15 20:34:35,123 | INFO     | bujo.persistence.json_storage | Journal sauvegardé : C:\Users\mehdi\AppData\Local\Temp\tmprpsfts68\journal.json
-2026-12-15 20:34:35,129 | CRITICAL | bujo.persistence.json_storage | Erreur de chargement : Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
-2026-12-15 20:34:35,134 | INFO     | bujo.journal.journal | Création du DailyLog pour le 2026-12-14.
-2026-12-15 20:34:35,134 | INFO     | bujo.journal.journal | Création du DailyLog pour le 2026-12-15.
-2026-12-15 20:34:35,134 | INFO     | bujo.journal.journal | Création du MonthlyLog pour 2026-12.
-2026-12-15 20:34:35,135 | INFO     | bujo.journal.journal | Collection 'Lecture' créée.
-2026-12-15 20:34:35,135 | INFO     | bujo.persistence.json_storage | Journal chargé depuis JSON
+2026-12-15 20:47:43,042 | INFO     | bujo.journal.journal | Création du DailyLog pour le 2026-12-14.
+2026-12-15 20:47:43,042 | INFO     | bujo.journal.journal | Entrée 'Faire les courses' (18c07394be6b4d6a9c97d0c0c373d462) insérée.
+2026-12-15 20:47:43,042 | INFO     | bujo.journal.journal | Entrée 'Rendre le projet Python' (6d7ad3fb356c4e01aaa27cb4d5d044a6) insérée.
+2026-12-15 20:47:43,042 | INFO     | bujo.journal.journal | Entrée 'Aller courir' (5af8f6c9e62646618826090db981ae94) insérée.
+2026-12-15 20:47:43,042 | INFO     | bujo.journal.journal | Entrée 'Dentiste' (936c9d9b7e2f4723918c116c5775dcf5) insérée.
+2026-12-15 20:47:43,042 | INFO     | bujo.journal.journal | Entrée 'Idée d'appli de révision' (9ab009b7fea7493e9dd18b8f2b034482) insérée.
+2026-12-15 20:47:43,043 | INFO     | bujo.journal.journal | Tâche 'Faire les courses' (18c07394be6b4d6a9c97d0c0c373d462) terminée.
+2026-12-15 20:47:43,043 | INFO     | bujo.journal.journal | Tâche 'Aller courir' (5af8f6c9e62646618826090db981ae94) abandonnée.
+2026-12-15 20:47:43,043 | INFO     | bujo.journal.journal | Création du DailyLog pour le 2026-12-15.
+2026-12-15 20:47:43,043 | INFO     | bujo.journal.journal | Entrée 'Rendre le projet Python' (2fc2ea951bd84498be23bcdd1dcc3cb8) insérée.
+2026-12-15 20:47:43,043 | INFO     | bujo.journal.journal | Tâche 'Rendre le projet Python' (6d7ad3fb356c4e01aaa27cb4d5d044a6) migrée vers 2026-12-15 (nouvel id : 2fc2ea951bd84498be23bcdd1dcc3cb8).
+2026-12-15 20:47:43,043 | INFO     | bujo.journal.journal | Entrée 'Réserver les vacances' (75265b7b07484ade82d26eb70b572c5b) insérée.
+2026-12-15 20:47:43,043 | INFO     | bujo.journal.journal | Entrée 'Réserver les vacances' (c0a03f3c47df453a831dc3ad1f484099) insérée.
+2026-12-15 20:47:43,043 | INFO     | bujo.journal.journal | Tâche 'Réserver les vacances' (75265b7b07484ade82d26eb70b572c5b) planifiée pour 2027-02 (id : c0a03f3c47df453a831dc3ad1f484099).
+2026-12-15 20:47:43,043 | INFO     | bujo.journal.journal | Création du MonthlyLog pour 2026-12.
+2026-12-15 20:47:43,043 | INFO     | bujo.journal.journal | Entrée 'Payer le loyer' (180f88f9ee7e4f20bf5192c34e344a0d) insérée.
+2026-12-15 20:47:43,043 | INFO     | bujo.journal.journal | Collection 'Lecture' créée.
+2026-12-15 20:47:43,043 | INFO     | bujo.journal.journal | Entrée 'Lire Clean Code' (dadabb74bc0a4266a3b83072996d88d0) insérée.
+2026-12-15 20:47:43,043 | INFO     | bujo.journal.journal | Entrée 'Une note' (79eec56775524fcc82117c8639d69a7c) insérée.
+2026-12-15 20:47:43,043 | INFO     | bujo.journal.journal | Entrée 'Déjà faite' (789fa25b9d064a65bece565d5e8bac6d) insérée.
+2026-12-15 20:47:43,043 | INFO     | bujo.journal.journal | Tâche 'Déjà faite' (789fa25b9d064a65bece565d5e8bac6d) terminée.
+2026-12-15 20:47:43,043 | ERROR    | bujo.journal.journal | Entrée introuvable : identifiant-inconnu
+2026-12-15 20:47:43,043 | ERROR    | bujo.journal.journal | Transition interdite : terminée -> terminée (tâche 789fa25b9d064a65bece565d5e8bac6d)
+2026-12-15 20:47:43,043 | ERROR    | bujo.journal.journal | L'entrée 79eec56775524fcc82117c8639d69a7c (note) n'est pas une tâche.
+2026-12-15 20:47:43,043 | ERROR    | bujo.journal.journal | Migration impossible de 2026-12-15 vers 2026-12-14 (date non postérieure).
+2026-12-15 20:47:43,044 | ERROR    | bujo.journal.journal | Collection introuvable : 'Inexistante'.
+2026-12-15 20:47:43,044 | INFO     | bujo.journal.search | Recherche : 2 résultat(s)
+2026-12-15 20:47:43,046 | INFO     | bujo.persistence.json_storage | Journal sauvegardé : C:\Users\mehdi\AppData\Local\Temp\tmp9r60df9n\journal.json
+2026-12-15 20:47:43,047 | CRITICAL | bujo.persistence.json_storage | Erreur de chargement : Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+2026-12-15 20:47:43,053 | INFO     | bujo.journal.journal | Création du DailyLog pour le 2026-12-14.
+2026-12-15 20:47:43,053 | INFO     | bujo.journal.journal | Création du DailyLog pour le 2026-12-15.
+2026-12-15 20:47:43,054 | INFO     | bujo.journal.journal | Création du MonthlyLog pour 2026-12.
+2026-12-15 20:47:43,054 | INFO     | bujo.journal.journal | Collection 'Lecture' créée.
+2026-12-15 20:47:43,054 | INFO     | bujo.persistence.json_storage | Journal chargé depuis JSON

@@ -1,6 +1,6 @@
-2026-12-15 20:34:35,120 | ERROR    | bujo.journal.journal | Entrée introuvable : identifiant-inconnu
-2026-12-15 20:34:35,120 | ERROR    | bujo.journal.journal | Transition interdite : terminée -> terminée (tâche b8cd3872b8a94bce949ec37b6140dcc8)
-2026-12-15 20:34:35,120 | ERROR    | bujo.journal.journal | L'entrée e022ec804cdf4e95a43a5af719c18e01 (note) n'est pas une tâche.
-2026-12-15 20:34:35,120 | ERROR    | bujo.journal.journal | Migration impossible de 2026-12-15 vers 2026-12-14 (date non postérieure).
-2026-12-15 20:34:35,120 | ERROR    | bujo.journal.journal | Collection introuvable : 'Inexistante'.
-2026-12-15 20:34:35,129 | CRITICAL | bujo.persistence.json_storage | Erreur de chargement : Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+2026-12-15 20:47:43,043 | ERROR    | bujo.journal.journal | Entrée introuvable : identifiant-inconnu
+2026-12-15 20:47:43,043 | ERROR    | bujo.journal.journal | Transition interdite : terminée -> terminée (tâche 789fa25b9d064a65bece565d5e8bac6d)
+2026-12-15 20:47:43,043 | ERROR    | bujo.journal.journal | L'entrée 79eec56775524fcc82117c8639d69a7c (note) n'est pas une tâche.
+2026-12-15 20:47:43,043 | ERROR    | bujo.journal.journal | Migration impossible de 2026-12-15 vers 2026-12-14 (date non postérieure).
+2026-12-15 20:47:43,044 | ERROR    | bujo.journal.journal | Collection introuvable : 'Inexistante'.
+2026-12-15 20:47:43,047 | CRITICAL | bujo.persistence.json_storage | Erreur de chargement : Expecting property name enclosed in double quotes: line 1 column 2 (char 1)

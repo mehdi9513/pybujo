@@ -4,7 +4,8 @@ Bibliothèque Python pour tenir un Bullet Journal : tâches, événements,
 notes, Daily Logs, Monthly Logs, migration des tâches, Future Log et
 collections.
 
-Projet réalisé par Mehdi, Zakaria et Ilyes. La répartition du travail
+Projet réalisé par Mehdi Abderrahmane, Zakaria Dihaj et Ilyes
+Moudakkir (groupe 1, ING1 GIA). La répartition du travail
 est décrite dans [REPARTITION.md](REPARTITION.md).
 
 ## Installation

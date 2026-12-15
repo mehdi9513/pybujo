@@ -6,7 +6,7 @@ import sys
 sys.path.insert(0, os.path.abspath(".."))
 
 project = "pybujo"
-author = "Mehdi, Zakaria, Ilyes"
+author = "Mehdi Abderrahmane, Zakaria Dihaj, Ilyes Moudakkir"
 release = "1.0.0"
 language = "fr"
 
