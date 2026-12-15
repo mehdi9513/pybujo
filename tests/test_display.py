@@ -61,7 +61,7 @@ def test_format_entry_cancelled_task():
     journal.cancel_task(task.id)
 
     formatted = format_entry(task)
-    assert "⌛" in formatted
+    assert formatted.split()[0] == "•"
     assert "~~Abandonné~~" in formatted
 
 
@@ -191,3 +191,13 @@ def test_render_collection():
     rendered = render_log(coll)
     assert "Shopping" in rendered
     assert "Lait" in rendered
+
+
+def test_affichage_en_francais_et_signifiant_devant():
+    """Dates en français et signifiant placé avant le symbole."""
+    journal = Journal()
+    journal.add_task("Projet", day=date(2026, 12, 14),
+                     signifier=Signifier.PRIORITY)
+    rendered = render_log(journal.daily_log(date(2026, 12, 14)))
+    assert "lundi 14 décembre 2026" in rendered
+    assert "* • Projet" in rendered

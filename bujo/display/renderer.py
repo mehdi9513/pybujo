@@ -6,22 +6,25 @@ from datetime import date
 
 from bujo.journal.journal import Journal
 from bujo.journal.logs import Collection, DailyLog, FutureLog, Log, MonthlyLog
-from bujo.models import Event, Note, Task
+from bujo.models import Event, Task, TaskState
 
 logger = logging.getLogger(__name__)
 
-# Symboles du rapid logging
-SYMBOLS = {
-    "todo": "•",
-    "done": "×",
-    "migrated": ">",
-    "scheduled": "<",
-    "cancelled": "⌛",
-    "event": "○",
-    "note": "–",
-    "priority": "*",
-    "inspiration": "!",
-}
+DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi",
+        "dimanche"]
+MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+          "août", "septembre", "octobre", "novembre", "décembre"]
+
+
+def french_date(day: date) -> str:
+    """Date en toutes lettres, par exemple « lundi 14 décembre 2026 »."""
+    return (f"{DAYS[day.weekday()]} {day.day} "
+            f"{MONTHS[day.month - 1]} {day.year}")
+
+
+def french_month(year: int, month: int) -> str:
+    """Mois en toutes lettres, par exemple « décembre 2026 »."""
+    return f"{MONTHS[month - 1]} {year}"
 
 
 def format_entry(entry, show_id: bool = False) -> str:
@@ -32,30 +35,18 @@ def format_entry(entry, show_id: bool = False) -> str:
         show_id: Si True, affiche l'identifiant.
 
     Returns:
-        Chaîne formatée : symbole(s) + nom + description.
+        Chaîne formatée : signifiant, symbole, nom, description.
     """
-    parts = []
+    # Le signifiant se place devant le symbole, comme dans un carnet.
+    signifier = entry.signifier.value if entry.signifier else " "
+    parts = [signifier, entry.symbol]
 
-    # Symboles
-    if isinstance(entry, Task):
-        sym = SYMBOLS[entry.state.value]
-        parts.append(sym)
-        if entry.signifier:
-            parts.append(entry.signifier.value)
-    elif isinstance(entry, Event):
-        parts.append(SYMBOLS["event"])
-        if entry.signifier:
-            parts.append(entry.signifier.value)
-        if entry.event_time:
-            parts.append(f"@{entry.event_time.strftime('%H:%M')}")
-    elif isinstance(entry, Note):
-        parts.append(SYMBOLS["note"])
-        if entry.signifier:
-            parts.append(entry.signifier.value)
+    if isinstance(entry, Event) and entry.event_time:
+        parts.append(entry.event_time.strftime("%H:%M"))
 
-    # Nom
+    # Une tâche abandonnée garde sa puce, son texte est barré.
     text = entry.name
-    if isinstance(entry, Task) and entry.state.value == "cancelled":
+    if isinstance(entry, Task) and entry.state is TaskState.CANCELLED:
         text = f"~~{text}~~"
     parts.append(text)
 
@@ -84,9 +75,9 @@ def render_log(log: Log, show_id: bool = False) -> str:
 
     # En-tête
     if isinstance(log, DailyLog):
-        title = f"Daily Log — {log.day.strftime('%A %d %B %Y')}"
+        title = f"Daily Log — {french_date(log.day)}"
     elif isinstance(log, MonthlyLog):
-        title = f"Monthly Log — {log.first_day.strftime('%B %Y')}"
+        title = f"Monthly Log — {french_month(log.year, log.month)}"
     elif isinstance(log, FutureLog):
         title = "Future Log"
     elif isinstance(log, Collection):
@@ -121,20 +112,19 @@ def render_month(journal: Journal, year: int, month: int) -> str:
     lines = []
 
     # En-tête
-    first = date(year, month, 1)
-    title = f"Monthly Calendar — {first.strftime('%B %Y')}"
+    title = f"Monthly Calendar — {french_month(year, month)}"
     lines.append(f"\n{title}")
     lines.append("=" * len(title))
 
-    # Calendrier
+    # Calendrier (les semaines de monthcalendar commencent le lundi)
     cal = monthcalendar(year, month)
-    lines.append("\nSu  Mo  Tu  We  Th  Fr  Sa")
+    lines.append("\nLu  Ma  Me  Je  Ve  Sa  Di")
     for week in cal:
         week_str = "  ".join(f"{d:2d}" if d else "  " for d in week)
         lines.append(week_str)
 
     # Tâches du mois
-    lines.append("\nTasks:")
+    lines.append("\nTâches du mois :")
     month_log = journal.monthly_log(year, month)
     if not month_log.tasks():
         lines.append("  (aucune tâche)")
@@ -174,24 +164,24 @@ def render_index(journal: Journal) -> str:
     if "future" in by_kind:
         lines.append("\nFuture Log:")
         for item in by_kind["future"]:
-            lines.append(f"  {item.title:<30} ({item.count} entries)")
+            lines.append(f"  {item.title:<30} ({item.count} entrées)")
 
     # Monthly Logs
     if "monthly" in by_kind:
         lines.append("\nMonthly Logs:")
         for item in by_kind["monthly"]:
-            lines.append(f"  {item.title:<30} ({item.count} entries)")
+            lines.append(f"  {item.title:<30} ({item.count} entrées)")
 
     # Daily Logs
     if "daily" in by_kind:
         lines.append("\nDaily Logs:")
         for item in by_kind["daily"]:
-            lines.append(f"  {item.title:<30} ({item.count} entries)")
+            lines.append(f"  {item.title:<30} ({item.count} entrées)")
 
     # Collections
     if "collection" in by_kind:
         lines.append("\nCollections:")
         for item in by_kind["collection"]:
-            lines.append(f"  {item.title:<30} ({item.count} entries)")
+            lines.append(f"  {item.title:<30} ({item.count} entrées)")
 
     return "\n".join(lines)

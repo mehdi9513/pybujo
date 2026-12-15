@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import logging
+from calendar import monthcalendar
 from pathlib import Path
 
+from bujo.display.renderer import french_date, french_month
 from bujo.journal.journal import Journal
 from bujo.journal.logs import Collection, DailyLog, FutureLog, Log, MonthlyLog
 from bujo.models import Event, Note, Task
@@ -15,11 +17,11 @@ logger = logging.getLogger(__name__)
 MARKDOWN_SYMBOLS = {
     "todo": "- [ ]",
     "done": "- [x]",
-    "migrated": "- [ ]",
-    "scheduled": "- [ ]",
-    "cancelled": "- [~~]",
-    "event": "- 📅",
-    "note": "- 📝",
+    "migrated": "- [>]",
+    "scheduled": "- [<]",
+    "cancelled": "- [ ]",
+    "event": "- ○",
+    "note": "- –",
 }
 
 
@@ -36,9 +38,9 @@ def log_to_markdown(log: Log) -> str:
 
     # En-tête
     if isinstance(log, DailyLog):
-        title = f"# Daily Log — {log.day.strftime('%A %d %B %Y')}"
+        title = f"# Daily Log — {french_date(log.day)}"
     elif isinstance(log, MonthlyLog):
-        title = f"# Monthly Log — {log.first_day.strftime('%B %Y')}"
+        title = f"# Monthly Log — {french_month(log.year, log.month)}"
     elif isinstance(log, FutureLog):
         title = "# Future Log"
     elif isinstance(log, Collection):
@@ -61,14 +63,14 @@ def log_to_markdown(log: Log) -> str:
                 if entry.description:
                     lines.append(f"  - {entry.description}")
             elif isinstance(entry, Event):
-                lines.append(f"📅 {entry.name}")
+                lines.append(f"{MARKDOWN_SYMBOLS['event']} {entry.name}")
                 if entry.event_time:
                     t = entry.event_time.isoformat()
                     lines.append(f"  - **Heure**: {t}")
                 if entry.description:
                     lines.append(f"  - {entry.description}")
             elif isinstance(entry, Note):
-                lines.append(f"📝 **{entry.name}**")
+                lines.append(f"{MARKDOWN_SYMBOLS['note']} {entry.name}")
                 if entry.description:
                     lines.append(f"  {entry.description}")
         lines.append("")
@@ -89,16 +91,13 @@ def month_to_markdown(journal: Journal, year: int, month: int) -> str:
     """
     lines = []
 
-    from calendar import monthcalendar
-
     # En-tête
-    first_date = journal.monthly_log(year, month).first_day
-    title = f"# Monthly Calendar — {first_date.strftime('%B %Y')}"
+    title = f"# Monthly Calendar — {french_month(year, month)}"
     lines.append(title)
     lines.append("")
 
-    # Calendrier
-    lines.append("| Su | Mo | Tu | We | Th | Fr | Sa |")
+    # Calendrier (les semaines de monthcalendar commencent le lundi)
+    lines.append("| Lu | Ma | Me | Je | Ve | Sa | Di |")
     lines.append("|:--:|:--:|:--:|:--:|:--:|:--:|:--:|")
 
     cal = monthcalendar(year, month)
@@ -110,7 +109,7 @@ def month_to_markdown(journal: Journal, year: int, month: int) -> str:
     lines.append("")
 
     # Tâches du mois
-    lines.append("## Tasks")
+    lines.append("## Tâches du mois")
     lines.append("")
 
     month_log = journal.monthly_log(year, month)
