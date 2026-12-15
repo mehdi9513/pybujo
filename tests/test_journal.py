@@ -9,6 +9,7 @@ from bujo.exceptions import (
     EntryNotFoundError,
     InvalidDateError,
     InvalidOperationError,
+    InvalidTransitionError,
 )
 from bujo.journal import IndexItem, Journal
 from bujo.models import Signifier, TaskState
@@ -122,3 +123,20 @@ def test_collections_et_index() -> None:
         journal.collection("Courses")
     with pytest.raises(EntryNotFoundError):
         journal.get(t1.id)
+
+
+def test_message_entree_introuvable() -> None:
+    """Le message d'erreur contient l'identifiant une seule fois."""
+    with pytest.raises(EntryNotFoundError) as error:
+        Journal().get("abc")
+    assert str(error.value) == "Entrée introuvable : abc"
+
+
+def test_transition_interdite_journalisee(caplog) -> None:
+    """Une transition interdite est écrite au niveau ERROR."""
+    journal = Journal()
+    task = journal.add_task("Lire")
+    journal.complete_task(task.id)
+    with pytest.raises(InvalidTransitionError):
+        journal.cancel_task(task.id)
+    assert any(record.levelname == "ERROR" for record in caplog.records)

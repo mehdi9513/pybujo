@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import date, time
 import logging
 from typing import NamedTuple
@@ -11,6 +12,7 @@ from bujo.exceptions import (
     EntryNotFoundError,
     InvalidDateError,
     InvalidOperationError,
+    InvalidTransitionError,
 )
 from bujo.journal.logs import (
     Collection,
@@ -344,7 +346,7 @@ class Journal:
         """
         if entry_id not in self._entries:
             logger.error("Entrée introuvable : %s", entry_id)
-            raise EntryNotFoundError(f"Entrée introuvable : '{entry_id}'.")
+            raise EntryNotFoundError(entry_id)
         return self._entries[entry_id]
 
     def get_task(self, entry_id: str) -> Task:
@@ -399,7 +401,7 @@ class Journal:
         """
         if entry_id not in self._entry_logs:
             logger.error("Log introuvable pour l'entrée : %s", entry_id)
-            raise EntryNotFoundError(f"Entrée introuvable : '{entry_id}'.")
+            raise EntryNotFoundError(entry_id)
         return self._entry_logs[entry_id]
 
     def events_in_month(self, year: int, month: int) -> list[Event]:
@@ -444,7 +446,7 @@ class Journal:
             La tâche mise à jour.
         """
         task = self.get_task(entry_id)
-        task.complete()
+        self._change_state(task, task.complete)
         logger.info("Tâche '%s' (%s) terminée.", task.name, task.id)
         return task
 
@@ -458,9 +460,17 @@ class Journal:
             La tâche mise à jour.
         """
         task = self.get_task(entry_id)
-        task.cancel()
+        self._change_state(task, task.cancel)
         logger.info("Tâche '%s' (%s) abandonnée.", task.name, task.id)
         return task
+
+    def _change_state(self, task: Task, action: Callable[[], None]) -> None:
+        """Change l'état d'une tâche et journalise un éventuel refus."""
+        try:
+            action()
+        except InvalidTransitionError as error:
+            logger.error("%s (tâche %s)", error, task.id)
+            raise
 
     def delete_entry(self, entry_id: str) -> Entry:
         """Supprime définitivement une entrée du journal.
@@ -526,7 +536,7 @@ class Journal:
             raise InvalidDateError(
                 "La date cible doit être postérieure à la date d'origine."
             )
-        task.mark_migrated()
+        self._change_state(task, task.mark_migrated)
         migrated_copy = Task(
             name=task.name,
             description=task.description,
@@ -579,7 +589,7 @@ class Journal:
             raise InvalidDateError(
                 "Le mois cible doit être postérieur au mois d'origine."
             )
-        task.mark_migrated()
+        self._change_state(task, task.mark_migrated)
         target_log = self.monthly_log(year, month)
         migrated_copy = Task(
             name=task.name,
@@ -627,7 +637,10 @@ class Journal:
         ]
 
     def migrate_month(self, year: int, month: int) -> list[Task]:
-        """Migre les tâches en cours d'un MonthlyLog vers le mois suivant.
+        """Migre les tâches en cours d'un mois vers le mois suivant.
+
+        Sont migrées les tâches du MonthlyLog et celles des DailyLogs
+        du mois.
 
         Args:
             year: Année du mois source.
@@ -641,9 +654,12 @@ class Journal:
         """
         target_year, target_month = next_month(year, month)
         key = (year, month)
-        if key not in self._monthly_logs:
-            return []
-        tasks_to_migrate = list(self._monthly_logs[key].pending_tasks())
+        tasks_to_migrate: list[Task] = []
+        if key in self._monthly_logs:
+            tasks_to_migrate += self._monthly_logs[key].pending_tasks()
+        for d_log in self.daily_logs:
+            if (d_log.day.year, d_log.day.month) == key:
+                tasks_to_migrate += d_log.pending_tasks()
         return [
             self.migrate_task_to_month(task.id, target_year, target_month)
             for task in tasks_to_migrate
@@ -686,7 +702,7 @@ class Journal:
             raise InvalidDateError(
                 "Le mois planifié doit être postérieur au mois d'origine."
             )
-        task.mark_scheduled()
+        self._change_state(task, task.mark_scheduled)
         scheduled_copy = Task(
             name=task.name,
             description=task.description,
