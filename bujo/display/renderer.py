@@ -42,17 +42,17 @@ def format_entry(entry, show_id: bool = False) -> str:
         sym = SYMBOLS[entry.state.value]
         parts.append(sym)
         if entry.signifier:
-            parts.append(SYMBOLS[entry.signifier.value])
+            parts.append(entry.signifier.value)
     elif isinstance(entry, Event):
         parts.append(SYMBOLS["event"])
         if entry.signifier:
-            parts.append(SYMBOLS[entry.signifier.value])
+            parts.append(entry.signifier.value)
         if entry.event_time:
             parts.append(f"@{entry.event_time.strftime('%H:%M')}")
     elif isinstance(entry, Note):
         parts.append(SYMBOLS["note"])
         if entry.signifier:
-            parts.append(SYMBOLS[entry.signifier.value])
+            parts.append(entry.signifier.value)
 
     # Nom
     text = entry.name
