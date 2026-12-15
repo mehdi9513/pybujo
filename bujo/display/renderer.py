@@ -1,13 +1,12 @@
 """Rendu texte des logs et du journal."""
 
 import logging
-from calendar import monthcalendar, monthrange
+from calendar import monthcalendar
 from datetime import date
-from typing import Optional
 
-from bujo.journal.journal import IndexItem, Journal
+from bujo.journal.journal import Journal
 from bujo.journal.logs import Collection, DailyLog, FutureLog, Log, MonthlyLog
-from bujo.models import Entry, Event, Note, Task
+from bujo.models import Event, Note, Task
 
 logger = logging.getLogger(__name__)
 

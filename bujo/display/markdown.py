@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
-from typing import Optional
 
 from bujo.journal.journal import Journal
 from bujo.journal.logs import Collection, DailyLog, FutureLog, Log, MonthlyLog
@@ -64,7 +63,8 @@ def log_to_markdown(log: Log) -> str:
             elif isinstance(entry, Event):
                 lines.append(f"📅 {entry.name}")
                 if entry.event_time:
-                    lines.append(f"  - **Heure**: {entry.event_time.isoformat()}")
+                    t = entry.event_time.isoformat()
+                    lines.append(f"  - **Heure**: {t}")
                 if entry.description:
                     lines.append(f"  - {entry.description}")
             elif isinstance(entry, Note):
@@ -103,7 +103,8 @@ def month_to_markdown(journal: Journal, year: int, month: int) -> str:
 
     cal = monthcalendar(year, month)
     for week in cal:
-        week_str = "|" + "|".join(f"{d:2d}" if d else "   " for d in week) + "|"
+        cells = [f"{d:2d}" if d else "   " for d in week]
+        week_str = "|" + "|".join(cells) + "|"
         lines.append(week_str)
 
     lines.append("")

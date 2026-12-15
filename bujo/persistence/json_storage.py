@@ -5,11 +5,10 @@ import logging
 import os
 from datetime import date, datetime, time
 from pathlib import Path
-from typing import Dict, Optional, Union
+from typing import Dict, Union
 
 from bujo.exceptions import StorageError
 from bujo.journal.journal import Journal
-from bujo.journal.logs import Collection, DailyLog, FutureLog, MonthlyLog
 from bujo.models import Entry, Event, Note, Signifier, Task, TaskState
 
 logger = logging.getLogger(__name__)

@@ -45,7 +45,11 @@ def get_journal(journal_path: Path) -> Journal:
         return Journal()
 
 
-def save_and_exit(journal: Journal, journal_path: Path, message: str = "") -> None:
+def save_and_exit(
+    journal: Journal,
+    journal_path: Path,
+    message: str = ""
+) -> None:
     """Sauvegarde le journal et affiche un message.
 
     Args:
@@ -136,7 +140,7 @@ def cmd_migrate(args, journal: Journal, journal_path: Path) -> None:
     """Migre une tâche vers un autre jour."""
     try:
         to_day = date.fromisoformat(args.to_day)
-        task = journal.migrate_task(args.entry_id, to_day)
+        journal.migrate_task(args.entry_id, to_day)
         msg = f"✓ Tâche migrée vers {to_day}"
         save_and_exit(journal, journal_path, msg)
     except BujoError as e:
@@ -213,16 +217,25 @@ def main() -> None:
 
     # Journal par défaut
     journal_path = Path.home() / ".bujo" / "journal.json"
-    parser.add_argument("--journal", type=Path, default=journal_path, help="Fichier du journal")
+    parser.add_argument(
+        "--journal", type=Path, default=journal_path,
+        help="Fichier du journal"
+    )
 
     subparsers = parser.add_subparsers(dest="command", help="Commande")
 
     # add
     p_add = subparsers.add_parser("add", help="Ajouter une entrée")
     p_add.add_argument("name", help="Nom de l'entrée")
-    p_add.add_argument("--kind", choices=["task", "event", "note"], help="Type")
+    p_add.add_argument(
+        "--kind", choices=["task", "event", "note"],
+        help="Type"
+    )
     p_add.add_argument("--description", "-d", help="Description")
-    p_add.add_argument("--day", type=lambda x: date.fromisoformat(x), help="Date (YYYY-MM-DD)")
+    p_add.add_argument(
+        "--day", type=lambda x: date.fromisoformat(x),
+        help="Date (YYYY-MM-DD)"
+    )
     p_add.add_argument(
         "--priority", "-p", action="store_true",
         help="Marquer prioritaire"
@@ -234,17 +247,26 @@ def main() -> None:
     p_add.set_defaults(func=cmd_add)
 
     # today
-    p_today = subparsers.add_parser("today", help="Afficher le Daily Log d'aujourd'hui")
-    p_today.add_argument("--show-id", action="store_true", help="Afficher les IDs")
+    p_today = subparsers.add_parser(
+        "today", help="Afficher le Daily Log d'aujourd'hui"
+    )
+    p_today.add_argument(
+        "--show-id", action="store_true",
+        help="Afficher les IDs"
+    )
     p_today.set_defaults(func=cmd_today)
 
     # done
-    p_done = subparsers.add_parser("done", help="Marquer une tâche complétée")
+    p_done = subparsers.add_parser(
+        "done", help="Marquer une tâche complétée"
+    )
     p_done.add_argument("entry_id", help="ID de la tâche")
     p_done.set_defaults(func=cmd_done)
 
     # cancel
-    p_cancel = subparsers.add_parser("cancel", help="Abandonner une tâche")
+    p_cancel = subparsers.add_parser(
+        "cancel", help="Abandonner une tâche"
+    )
     p_cancel.add_argument("entry_id", help="ID de la tâche")
     p_cancel.set_defaults(func=cmd_cancel)
 
@@ -262,26 +284,42 @@ def main() -> None:
     p_migrate.set_defaults(func=cmd_migrate)
 
     # pending
-    p_pending = subparsers.add_parser("pending", help="Lister les tâches en cours")
-    p_pending.add_argument("--day", type=lambda x: date.fromisoformat(x), help="Date (YYYY-MM-DD)")
+    p_pending = subparsers.add_parser(
+        "pending", help="Lister les tâches en cours"
+    )
+    p_pending.add_argument(
+        "--day", type=lambda x: date.fromisoformat(x),
+        help="Date (YYYY-MM-DD)"
+    )
     p_pending.set_defaults(func=cmd_pending)
 
     # search
-    p_search = subparsers.add_parser("search", help="Rechercher des entrées")
+    p_search = subparsers.add_parser(
+        "search", help="Rechercher des entrées"
+    )
     p_search.add_argument("keyword", nargs="?", help="Mot-clé")
-    p_search.add_argument("--kind", choices=["task", "event", "note"], help="Type")
+    p_search.add_argument(
+        "--kind", choices=["task", "event", "note"],
+        help="Type"
+    )
     p_search.add_argument("--start", help="Date min (YYYY-MM-DD)")
     p_search.add_argument("--end", help="Date max (YYYY-MM-DD)")
     p_search.set_defaults(func=cmd_search)
 
     # view
     p_view = subparsers.add_parser("view", help="Afficher un log")
-    p_view.add_argument("type", choices=["daily", "monthly", "index"], help="Type de vue")
+    p_view.add_argument(
+        "type", choices=["daily", "monthly", "index"],
+        help="Type de vue"
+    )
     p_view.add_argument(
         "date", nargs="?", default=str(date.today()),
         help="Date ou YY-MM"
     )
-    p_view.add_argument("--show-id", action="store_true", help="Afficher les IDs")
+    p_view.add_argument(
+        "--show-id", action="store_true",
+        help="Afficher les IDs"
+    )
     p_view.set_defaults(func=cmd_view)
 
     # export

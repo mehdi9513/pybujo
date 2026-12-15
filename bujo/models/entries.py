@@ -4,6 +4,7 @@
 sont :class:`Task`, :class:`Event` et :class:`Note`.
 """
 
+from __future__ import annotations
 import uuid
 from abc import ABC, abstractmethod
 from datetime import date, datetime, time
