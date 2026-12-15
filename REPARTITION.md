@@ -1,6 +1,6 @@
 # Projet pybujo — Répartition du travail
 
-- **Équipe :** Mehdi, Zakaria, Ilyes
+- **Équipe :** Mehdi Abderrahmane, Zakaria Dihaj, Ilyes Moudakkir (groupe 1, ING1 GIA)
 - **Dépôt :** https://github.com/mehdi9513/pybujo
 - **Rendu :** mardi 15 décembre 2026 avant minuit. Le lien du dépôt public est envoyé à l'enseignant.
 

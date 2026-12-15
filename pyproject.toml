@@ -7,6 +7,11 @@ name = "pybujo"
 version = "1.0.0"
 description = "Bibliothèque Python pour tenir un Bullet Journal"
 readme = "README.md"
+authors = [
+    { name = "Mehdi Abderrahmane" },
+    { name = "Zakaria Dihaj" },
+    { name = "Ilyes Moudakkir" },
+]
 requires-python = ">=3.10"
 dependencies = []
 

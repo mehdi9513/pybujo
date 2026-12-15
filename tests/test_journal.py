@@ -140,3 +140,13 @@ def test_transition_interdite_journalisee(caplog) -> None:
     with pytest.raises(InvalidTransitionError):
         journal.cancel_task(task.id)
     assert any(record.levelname == "ERROR" for record in caplog.records)
+
+
+def test_dates_mal_typees_refusees() -> None:
+    """Une date passée en texte lève InvalidDateError."""
+    journal = Journal()
+    task = journal.add_task("Lire", day=date(2026, 12, 14))
+    with pytest.raises(InvalidDateError):
+        journal.daily_log("2026-12-14")
+    with pytest.raises(InvalidDateError):
+        journal.migrate_task(task.id, "2026-12-15")
