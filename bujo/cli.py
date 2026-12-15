@@ -3,16 +3,24 @@
 import argparse
 import logging
 import sys
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
-from typing import Optional
 
 from bujo.journal.journal import Journal
 from bujo.journal.search import search
-from bujo.display.renderer import render_log, render_month, render_index, format_entry
-from bujo.display.markdown import log_to_markdown, month_to_markdown, export_markdown
-from bujo.persistence.json_storage import save_journal, load_journal
-from bujo.models.enums import TaskState, Signifier
+from bujo.display.renderer import (
+    format_entry,
+    render_index,
+    render_log,
+    render_month,
+)
+from bujo.display.markdown import (
+    export_markdown,
+    log_to_markdown,
+    month_to_markdown,
+)
+from bujo.persistence.json_storage import load_journal, save_journal
+from bujo.models.enums import Signifier
 from bujo.exceptions import BujoError
 
 logger = logging.getLogger(__name__)
@@ -68,7 +76,9 @@ def cmd_add(args, journal: Journal, journal_path: Path) -> None:
             task = journal.add_task(name, description, day, signifier)
             msg = f"✓ Tâche ajoutée : {format_entry(task)}"
         elif kind == "event":
-            event = journal.add_event(name, day, description=description, signifier=signifier)
+            event = journal.add_event(
+                name, day, description=description, signifier=signifier
+            )
             msg = f"✓ Événement ajouté : {format_entry(event)}"
         elif kind == "note":
             note = journal.add_note(name, description, day, signifier)
@@ -153,7 +163,9 @@ def cmd_search(args, journal: Journal, journal_path: Path) -> None:
     start = date.fromisoformat(args.start) if args.start else None
     end = date.fromisoformat(args.end) if args.end else None
 
-    results = search(journal, kind=kind, keyword=keyword, start=start, end=end)
+    results = search(
+        journal, kind=kind, keyword=keyword, start=start, end=end
+    )
     print(f"\nRésultats ({len(results)} entrée(s)):")
     if not results:
         print("  (aucun résultat)")
@@ -211,8 +223,14 @@ def main() -> None:
     p_add.add_argument("--kind", choices=["task", "event", "note"], help="Type")
     p_add.add_argument("--description", "-d", help="Description")
     p_add.add_argument("--day", type=lambda x: date.fromisoformat(x), help="Date (YYYY-MM-DD)")
-    p_add.add_argument("--priority", "-p", action="store_true", help="Marquer prioritaire")
-    p_add.add_argument("--inspiration", "-i", action="store_true", help="Marquer comme idée")
+    p_add.add_argument(
+        "--priority", "-p", action="store_true",
+        help="Marquer prioritaire"
+    )
+    p_add.add_argument(
+        "--inspiration", "-i", action="store_true",
+        help="Marquer comme idée"
+    )
     p_add.set_defaults(func=cmd_add)
 
     # today
@@ -238,7 +256,9 @@ def main() -> None:
     # migrate
     p_migrate = subparsers.add_parser("migrate", help="Migrer une tâche")
     p_migrate.add_argument("entry_id", help="ID de la tâche")
-    p_migrate.add_argument("to_day", help="Date cible (YYYY-MM-DD)")
+    p_migrate.add_argument(
+        "to_day", help="Date cible (YYYY-MM-DD)"
+    )
     p_migrate.set_defaults(func=cmd_migrate)
 
     # pending
@@ -257,7 +277,10 @@ def main() -> None:
     # view
     p_view = subparsers.add_parser("view", help="Afficher un log")
     p_view.add_argument("type", choices=["daily", "monthly", "index"], help="Type de vue")
-    p_view.add_argument("date", nargs="?", default=str(date.today()), help="Date ou YY-MM")
+    p_view.add_argument(
+        "date", nargs="?", default=str(date.today()),
+        help="Date ou YY-MM"
+    )
     p_view.add_argument("--show-id", action="store_true", help="Afficher les IDs")
     p_view.set_defaults(func=cmd_view)
 
@@ -265,7 +288,9 @@ def main() -> None:
     p_export = subparsers.add_parser("export", help="Exporter en Markdown")
     p_export.add_argument("type", choices=["daily", "monthly"], help="Type")
     p_export.add_argument("date", help="Date (YYYY-MM-DD ou YYYY-MM)")
-    p_export.add_argument("--output", "-o", help="Fichier de sortie")
+    p_export.add_argument(
+        "--output", "-o", help="Fichier de sortie"
+    )
     p_export.set_defaults(func=cmd_export)
 
     args = parser.parse_args()
