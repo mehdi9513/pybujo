@@ -1,6 +1,5 @@
 """Tests de sauvegarde et chargement JSON."""
 
-import json
 from datetime import date
 
 import pytest
@@ -21,7 +20,9 @@ from bujo.persistence.json_storage import (
 def test_entry_to_dict_task():
     """Teste la conversion d'une tâche en dict."""
     journal = Journal()
-    task = journal.add_task("Test", description="Desc", signifier=Signifier.PRIORITY)
+    task = journal.add_task(
+        "Test", description="Desc", signifier=Signifier.PRIORITY
+    )
 
     data = entry_to_dict(task)
     assert data["type"] == "task"

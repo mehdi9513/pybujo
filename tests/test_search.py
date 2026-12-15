@@ -2,7 +2,6 @@
 
 from datetime import date
 
-import pytest
 
 from bujo.journal.journal import Journal
 from bujo.journal.search import search

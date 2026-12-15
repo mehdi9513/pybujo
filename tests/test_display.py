@@ -2,7 +2,6 @@
 
 from datetime import date, time
 
-import pytest
 
 from bujo.display.markdown import log_to_markdown, month_to_markdown
 from bujo.display.renderer import (
@@ -12,7 +11,7 @@ from bujo.display.renderer import (
     render_month,
 )
 from bujo.journal.journal import Journal
-from bujo.models.enums import Signifier, TaskState
+from bujo.models.enums import Signifier
 
 
 def test_format_entry_task():
@@ -87,7 +86,8 @@ def test_render_month():
 
     rendered = render_month(journal, 2026, 12)
 
-    assert "December" in rendered or "décembre" in rendered or "2026" in rendered
+    assert ("December" in rendered or "décembre" in rendered or
+            "2026" in rendered)
     assert "Réviser" in rendered
 
 
@@ -107,7 +107,7 @@ def test_render_index():
 def test_log_to_markdown():
     """Teste l'export d'un log en Markdown."""
     journal = Journal()
-    t1 = journal.add_task("Tâche 1")
+    journal.add_task("Tâche 1")
     t2 = journal.add_task("Tâche 2")
     journal.complete_task(t2.id)
 
