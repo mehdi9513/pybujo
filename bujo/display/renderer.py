@@ -65,7 +65,7 @@ def format_entry(entry, show_id: bool = False) -> str:
 
     # ID
     if show_id:
-        parts.append(f"[{entry.id[:8]}]")
+        parts.append(f"[{entry.id}]")
 
     return " ".join(parts)
 
