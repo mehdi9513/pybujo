@@ -7,7 +7,7 @@ from datetime import date, datetime, time
 from pathlib import Path
 from typing import Dict, Union
 
-from bujo.exceptions import StorageError
+from bujo.exceptions import BujoError, StorageError
 from bujo.journal.journal import Journal
 from bujo.models import Entry, Event, Note, Signifier, Task, TaskState
 
@@ -171,40 +171,30 @@ def journal_from_dict(data: Dict) -> Journal:
             day = date.fromisoformat(day_str)
             log = journal.daily_log(day)
             for entry_data in entries_data:
-                entry = entry_from_dict(entry_data)
-                log.add(entry)
-                journal._entries[entry.id] = entry
-                journal._entry_logs[entry.id] = log
+                journal.insert(entry_from_dict(entry_data), log)
 
         # Charger les monthly logs
         for month_str, entries_data in data.get("monthly", {}).items():
             year, month = map(int, month_str.split("-"))
             log = journal.monthly_log(year, month)
             for entry_data in entries_data:
-                entry = entry_from_dict(entry_data)
-                log.add(entry)
-                journal._entries[entry.id] = entry
-                journal._entry_logs[entry.id] = log
+                journal.insert(entry_from_dict(entry_data), log)
 
         # Charger le future log
         for entry_data in data.get("future", []):
-            entry = entry_from_dict(entry_data)
-            journal.future_log.add(entry)
-            journal._entries[entry.id] = entry
-            journal._entry_logs[entry.id] = journal.future_log
+            journal.insert(entry_from_dict(entry_data), journal.future_log)
 
         # Charger les collections
         for coll_name, entries_data in data.get("collections", {}).items():
             coll = journal.create_collection(coll_name)
             for entry_data in entries_data:
-                entry = entry_from_dict(entry_data)
-                coll.add(entry)
-                journal._entries[entry.id] = entry
-                journal._entry_logs[entry.id] = coll
+                journal.insert(entry_from_dict(entry_data), coll)
 
         logger.info("Journal chargé depuis JSON")
         return journal
-    except (KeyError, ValueError, StorageError) as e:
+    # TypeError et AttributeError : JSON valide mais pas de la bonne forme.
+    except (KeyError, ValueError, TypeError, AttributeError,
+            BujoError) as e:
         logger.critical(f"Corruption du fichier JSON : {e}")
         raise StorageError(f"Impossible de charger le journal : {e}")
 
@@ -260,6 +250,6 @@ def load_journal(path: Union[str, Path]) -> Journal:
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
         return journal_from_dict(data)
-    except (OSError, json.JSONDecodeError, StorageError) as e:
+    except (OSError, json.JSONDecodeError) as e:
         logger.critical(f"Erreur de chargement : {e}")
         raise StorageError(f"Impossible de charger le journal : {e}")

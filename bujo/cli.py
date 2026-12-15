@@ -28,22 +28,22 @@ logger = logging.getLogger(__name__)
 
 
 def get_journal(journal_path: Path) -> Journal:
-    """Charge ou crée un journal.
+    """Charge le journal, ou en crée un vide si le fichier n'existe pas.
 
     Args:
         journal_path: Chemin du fichier JSON.
 
     Returns:
         Le journal.
+
+    Raises:
+        StorageError: Si le fichier existe mais est illisible.
     """
-    try:
-        if journal_path.exists():
-            return load_journal(journal_path)
-        else:
-            return Journal()
-    except Exception as e:
-        logger.error(f"Erreur de chargement du journal : {e}")
-        return Journal()
+    # Un fichier illisible n'est jamais remplacé par un journal vide :
+    # la sauvegarde suivante l'écraserait.
+    if journal_path.exists():
+        return load_journal(journal_path)
+    return Journal()
 
 
 def save_and_exit(
@@ -339,8 +339,13 @@ def main() -> None:
         return
 
     setup_logging(args.journal.parent / "logs")
-    journal = get_journal(args.journal)
-    args.func(args, journal, args.journal)
+    try:
+        journal = get_journal(args.journal)
+        args.func(args, journal, args.journal)
+    except (BujoError, ValueError) as e:
+        # ValueError : date mal écrite, par exemple 2026-13-01.
+        print(f"✗ Erreur : {e}", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
