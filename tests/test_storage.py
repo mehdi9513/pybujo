@@ -60,7 +60,7 @@ def test_journal_to_dict():
     """Teste la sérialisation d'un journal."""
     journal = Journal()
     journal.add_task("Tâche 1")
-    journal.add_task("Tâche 2", log_date=date(2026, 12, 15))
+    journal.add_task("Tâche 2", day=date(2026, 12, 15))
     journal.add_note("Note 1")
 
     data = journal_to_dict(journal)

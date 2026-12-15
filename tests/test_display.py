@@ -95,7 +95,7 @@ def test_render_index():
     """Teste le rendu de l'index."""
     journal = Journal()
     journal.add_task("Tâche 1")
-    journal.add_task("Tâche 2", log_date=date(2026, 12, 15))
+    journal.add_task("Tâche 2", day=date(2026, 12, 15))
     journal.create_collection("Lecture")
 
     rendered = render_index(journal)

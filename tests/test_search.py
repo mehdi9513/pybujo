@@ -63,9 +63,9 @@ def test_search_by_date_range():
     d2 = date(2026, 12, 14)
     d3 = date(2026, 12, 15)
 
-    journal.add_task("Tâche 1", log_date=d1)
-    journal.add_task("Tâche 2", log_date=d2)
-    journal.add_task("Tâche 3", log_date=d3)
+    journal.add_task("Tâche 1", day=d1)
+    journal.add_task("Tâche 2", day=d2)
+    journal.add_task("Tâche 3", day=d3)
 
     results = search(journal, start=d2, end=d2)
     assert len(results) == 1
@@ -87,8 +87,8 @@ def test_search_combined_filters():
     """Teste la combinaison de plusieurs filtres."""
     journal = Journal()
     d1 = date(2026, 12, 14)
-    t1 = journal.add_task("Prioritaire", log_date=d1, signifier=Signifier.PRIORITY)
-    t2 = journal.add_task("Normal", log_date=d1)
+    t1 = journal.add_task("Prioritaire", day=d1, signifier=Signifier.PRIORITY)
+    t2 = journal.add_task("Normal", day=d1)
     journal.complete_task(t2.id)
 
     results = search(
