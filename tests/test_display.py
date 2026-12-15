@@ -131,3 +131,63 @@ def test_month_to_markdown():
     assert "# Monthly Calendar" in markdown
     assert "2026" in markdown
     assert "Revue" in markdown
+
+
+def test_render_empty_index():
+    """Teste l'index vide."""
+    journal = Journal()
+    rendered = render_index(journal)
+    assert "Index" in rendered
+    assert "(vide)" in rendered
+
+
+def test_format_entry_with_description():
+    """Teste le formatage avec description."""
+    journal = Journal()
+    task = journal.add_task("Test", description="Une description")
+    formatted = format_entry(task)
+    assert "Une description" in formatted
+
+
+def test_render_month_no_tasks():
+    """Teste le rendu d'un mois sans tâches."""
+    journal = Journal()
+    rendered = render_month(journal, 2026, 12)
+    assert "(aucune tâche)" in rendered
+
+
+def test_export_markdown_to_file(tmp_path):
+    """Teste l'export de Markdown."""
+    from bujo.display.markdown import export_markdown
+    path = tmp_path / "test.md"
+    export_markdown("# Test", path)
+    assert path.exists()
+    assert path.read_text() == "# Test"
+
+
+def test_render_future_log():
+    """Teste le rendu du Future Log."""
+    journal = Journal()
+    journal.add_future_task("Projet", 2027, 6)
+    rendered = render_log(journal.future_log)
+    assert "Future Log" in rendered
+
+
+def test_format_entry_event_without_time():
+    """Teste le formatage d'un événement sans heure."""
+    journal = Journal()
+    evt = journal.add_event("Anniversaire", date.today())
+    formatted = format_entry(evt)
+    assert "○" in formatted
+    assert "Anniversaire" in formatted
+
+
+def test_render_collection():
+    """Teste le rendu d'une collection."""
+    journal = Journal()
+    coll = journal.create_collection("Shopping")
+    task = journal.add_note("Lait")
+    coll.add(task)
+    rendered = render_log(coll)
+    assert "Shopping" in rendered
+    assert "Lait" in rendered

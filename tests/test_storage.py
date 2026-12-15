@@ -149,3 +149,73 @@ def test_atomic_save(tmp_path):
     # Charger et vérifier
     loaded = load_journal(path)
     assert len(loaded.entries) == 2
+
+
+def test_entry_from_dict_missing_fields(tmp_path):
+    """Teste les données invalides."""
+    with pytest.raises(StorageError):
+        entry_from_dict({"type": "task"})
+
+
+def test_journal_from_dict_invalid_version():
+    """Teste une version JSON invalide."""
+    with pytest.raises(StorageError):
+        journal_from_dict({"version": 2})
+
+
+def test_save_to_nonexistent_directory(tmp_path):
+    """Teste la création de répertoire parent."""
+    path = tmp_path / "nested" / "dir" / "journal.json"
+    journal = Journal()
+    journal.add_task("Test")
+    save_journal(journal, path)
+    assert path.exists()
+
+
+def test_entry_from_dict_event():
+    """Teste la reconstruction d'un événement."""
+    from datetime import time
+    data = {
+        "type": "event",
+        "id": "evt1",
+        "name": "Réunion",
+        "description": "Avec l'équipe",
+        "log_date": "2026-12-14",
+        "created_at": "2026-12-14T10:00:00",
+        "signifier": None,
+        "event_date": "2026-12-14",
+        "event_time": "14:30",
+    }
+    evt = entry_from_dict(data)
+    assert evt.name == "Réunion"
+    assert evt.event_time == time(14, 30)
+
+
+def test_entry_from_dict_note():
+    """Teste la reconstruction d'une note."""
+    data = {
+        "type": "note",
+        "id": "n1",
+        "name": "Idée",
+        "description": "Un concept intéressant",
+        "log_date": "2026-12-14",
+        "created_at": "2026-12-14T10:00:00",
+        "signifier": None,
+    }
+    note = entry_from_dict(data)
+    assert note.name == "Idée"
+    assert note.kind == "note"
+
+
+def test_journal_save_and_reload_with_collections(tmp_path):
+    """Teste la sauvegarde avec collections."""
+    path = tmp_path / "journal.json"
+    journal = Journal()
+    coll = journal.create_collection("Lecture")
+    coll.add(journal.add_note("1984"))
+    save_journal(journal, path)
+
+    loaded = load_journal(path)
+    assert len(loaded.collections) == 1
+    assert loaded.collections[0].name == "Lecture"
+    assert len(loaded.collections[0].entries) == 1
