@@ -23,6 +23,7 @@ from bujo.journal.logs import (
     next_month,
 )
 from bujo.models import Entry, Event, Note, Signifier, Task
+from bujo.models.entries import check_date
 
 logger = logging.getLogger(__name__)
 
@@ -98,7 +99,7 @@ class Journal:
         Returns:
             Le DailyLog correspondant à la date.
         """
-        target_day = day if day is not None else date.today()
+        target_day = check_date(day) if day is not None else date.today()
         if target_day not in self._daily_logs:
             self._daily_logs[target_day] = DailyLog(target_day)
             logger.info("Création du DailyLog pour le %s.", target_day)
@@ -527,7 +528,7 @@ class Journal:
             InvalidTransitionError: Si la tâche n'est pas à faire.
         """
         task = self.get_task(entry_id)
-        if to_day <= task.log_date:
+        if check_date(to_day) <= task.log_date:
             logger.error(
                 "Migration impossible de %s vers %s (date non postérieure).",
                 task.log_date,
