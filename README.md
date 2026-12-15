@@ -37,21 +37,66 @@ et à la documentation.
 
 ## Utilisation
 
+### Dans un script Python
+
 ```python
 from datetime import date, time
 
 from bujo import setup_logging
-from bujo.models import Event, Note, Signifier, Task
+from bujo.display.renderer import render_log
+from bujo.journal import Journal
+from bujo.models import Signifier
+from bujo.persistence.json_storage import load_journal, save_journal
 
 setup_logging("logs")   # écrit logs/debug.log et logs/errors.log
+journal = Journal()
 
-task = Task("Faire les courses", "pain, lait")
-event = Event("Dentiste", date(2026, 12, 14), time(14, 30))
-note = Note("Idée de cadeau", signifier=Signifier.INSPIRATION)
+lundi = date(2026, 12, 14)
+mardi = date(2026, 12, 15)
 
-task.complete()
-print(task.symbol, task.name, task.state.label)   # × Faire les courses terminée
+courses = journal.add_task("Faire les courses", day=lundi)
+journal.add_task("Rendre le projet", day=lundi, signifier=Signifier.PRIORITY)
+journal.add_event("Dentiste", lundi, time(14, 30))
+
+journal.complete_task(courses.id)
+journal.migrate_day(lundi, mardi)   # reporte les tâches non faites
+
+print(render_log(journal.daily_log(mardi)))
+
+save_journal(journal, "journal.json")
+journal = load_journal("journal.json")
 ```
+
+### En ligne de commande
+
+Après `pip install -e .`, la commande `bujo` est disponible. Le journal
+est enregistré dans `~/.bujo/journal.json` (option `--journal` pour en
+choisir un autre) et les logs dans `~/.bujo/logs/`.
+
+```bash
+bujo add "Faire les courses"
+bujo add "Rendre le projet" --priority
+bujo today
+bujo pending                          # affiche les identifiants
+bujo done <identifiant>
+bujo migrate <identifiant> 2026-12-16
+bujo search projet
+bujo export monthly 2026-12 -o decembre.md
+bujo --help
+```
+
+Sous Windows, si les symboles s'affichent mal, lancer d'abord
+`set PYTHONUTF8=1`.
+
+### Démonstration
+
+```bash
+python examples/demo.py
+```
+
+Le script utilise toutes les fonctionnalités, provoque quelques erreurs
+volontaires et écrit les fichiers `logs/debug.log` et `logs/errors.log`
+fournis dans le dépôt.
 
 Symboles du rapid logging :
 
@@ -78,6 +123,7 @@ bujo/
 ├── persistence/       sauvegarde et rechargement en JSON
 ├── display/           affichage et export Markdown
 └── cli.py             commande bujo dans le terminal
+examples/demo.py       démonstration complète
 tests/                 tests unitaires (pytest)
 docs/                  documentation (Sphinx)
 logs/                  fichiers de logs debug.log et errors.log
