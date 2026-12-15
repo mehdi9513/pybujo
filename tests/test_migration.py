@@ -125,3 +125,14 @@ def test_schedule_et_import_future_log() -> None:
     assert importees[0].origin_id == planifiee.id
     assert planifiee.state == TaskState.MIGRATED
     assert importees[0] in journal.monthly_log(2027, 2)
+
+
+def test_migrate_month_inclut_les_journees() -> None:
+    """Les tâches en cours des DailyLogs du mois sont aussi migrées."""
+    journal = Journal()
+    task = journal.add_task("Réviser", day=date(2026, 12, 2))
+    migrees = journal.migrate_month(2026, 12)
+    assert len(migrees) == 1
+    assert migrees[0].origin_id == task.id
+    assert migrees[0].log_date == date(2027, 1, 1)
+    assert task.state is TaskState.MIGRATED
