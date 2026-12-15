@@ -22,6 +22,7 @@ from bujo.display.markdown import (
 from bujo.persistence.json_storage import load_journal, save_journal
 from bujo.models.enums import Signifier
 from bujo.exceptions import BujoError
+from bujo.log_config import setup_logging
 
 logger = logging.getLogger(__name__)
 
@@ -337,6 +338,7 @@ def main() -> None:
         parser.print_help()
         return
 
+    setup_logging(args.journal.parent / "logs")
     journal = get_journal(args.journal)
     args.func(args, journal, args.journal)
 

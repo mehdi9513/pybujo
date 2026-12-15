@@ -26,3 +26,47 @@ Logs
 
 .. automodule:: bujo.log_config
    :members:
+
+Logs du journal
+---------------
+
+.. automodule:: bujo.journal.logs
+   :members:
+   :show-inheritance:
+
+Journal
+-------
+
+.. automodule:: bujo.journal.journal
+   :members:
+   :exclude-members: title, kind, count
+
+Recherche
+---------
+
+.. automodule:: bujo.journal.search
+   :members:
+
+Sauvegarde JSON
+---------------
+
+.. automodule:: bujo.persistence.json_storage
+   :members:
+
+Affichage
+---------
+
+.. automodule:: bujo.display.renderer
+   :members:
+
+Export Markdown
+---------------
+
+.. automodule:: bujo.display.markdown
+   :members:
+
+Ligne de commande
+-----------------
+
+.. automodule:: bujo.cli
+   :members:

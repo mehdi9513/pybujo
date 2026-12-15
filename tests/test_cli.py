@@ -208,3 +208,22 @@ def test_cli_view_index(tmp_path, capsys):
 
     captured = capsys.readouterr()
     assert "Index" in captured.out
+
+
+def test_cli_id_affiche_utilisable(tmp_path, capsys):
+    """L'identifiant affiché par pending fonctionne avec done."""
+    journal_path = tmp_path / "journal.json"
+    run_cli("bujo", "--journal", str(journal_path), "add", "Lire")
+    capsys.readouterr()
+    run_cli("bujo", "--journal", str(journal_path), "pending")
+    entry_id = capsys.readouterr().out.split("[")[1].split("]")[0]
+    run_cli("bujo", "--journal", str(journal_path), "done", entry_id)
+    assert load_journal(journal_path).entries[0].state is TaskState.DONE
+
+
+def test_cli_ecrit_les_logs(tmp_path):
+    """Les actions faites avec la CLI sont écrites dans debug.log."""
+    journal_path = tmp_path / "journal.json"
+    run_cli("bujo", "--journal", str(journal_path), "add", "Lire")
+    debug = (tmp_path / "logs" / "debug.log").read_text(encoding="utf-8")
+    assert "Lire" in debug

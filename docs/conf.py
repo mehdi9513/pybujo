@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.abspath(".."))
 
 project = "pybujo"
 author = "Mehdi, Zakaria, Ilyes"
-release = "0.1.0"
+release = "1.0.0"
 language = "fr"
 
 extensions = [
