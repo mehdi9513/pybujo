@@ -6,6 +6,8 @@ Deux fichiers sont produits dans le dossier choisi :
 * ``errors.log`` : uniquement les niveaux ERROR et CRITICAL.
 """
 
+from __future__ import annotations
+
 import logging
 from pathlib import Path
 
