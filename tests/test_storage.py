@@ -220,3 +220,21 @@ def test_journal_save_and_reload_with_collections(tmp_path):
     assert len(loaded.collections) == 1
     assert loaded.collections[0].name == "Lecture"
     assert len(loaded.collections[0].entries) == 1
+
+
+@pytest.mark.parametrize("data", [[], {"version": 1, "daily": []},
+                                  {"version": 1, "daily": {"x": "y"}}])
+def test_journal_from_dict_forme_invalide(data):
+    """Un JSON valide mais mal formé lève StorageError."""
+    with pytest.raises(StorageError):
+        journal_from_dict(data)
+
+
+def test_rechargement_passe_par_insert(tmp_path):
+    """Après rechargement, chaque entrée est retrouvée avec son log."""
+    journal = Journal()
+    task = journal.add_task("Lire", day=date(2026, 12, 14))
+    save_journal(journal, tmp_path / "j.json")
+    loaded = load_journal(tmp_path / "j.json")
+    assert loaded.get(task.id).name == "Lire"
+    assert loaded.log_of(task.id) is loaded.daily_log(date(2026, 12, 14))

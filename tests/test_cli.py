@@ -3,6 +3,8 @@
 from datetime import date
 from unittest.mock import patch
 
+import pytest
+
 from bujo.cli import main
 from bujo.journal.journal import Journal
 from bujo.persistence.json_storage import load_journal, save_journal
@@ -227,3 +229,22 @@ def test_cli_ecrit_les_logs(tmp_path):
     run_cli("bujo", "--journal", str(journal_path), "add", "Lire")
     debug = (tmp_path / "logs" / "debug.log").read_text(encoding="utf-8")
     assert "Lire" in debug
+
+
+def test_cli_journal_illisible_non_ecrase(tmp_path, capsys):
+    """Un journal illisible n'est jamais remplacé par un journal vide."""
+    journal_path = tmp_path / "journal.json"
+    journal_path.write_text('{"version": 2}', encoding="utf-8")
+    with pytest.raises(SystemExit):
+        run_cli("bujo", "--journal", str(journal_path), "add", "Lire")
+    assert journal_path.read_text(encoding="utf-8") == '{"version": 2}'
+    assert "Erreur" in capsys.readouterr().err
+
+
+def test_cli_date_mal_ecrite(tmp_path, capsys):
+    """Une date invalide donne un message d'erreur, pas une trace Python."""
+    journal_path = tmp_path / "journal.json"
+    with pytest.raises(SystemExit):
+        run_cli("bujo", "--journal", str(journal_path),
+                "view", "monthly", "2026-xx")
+    assert "Erreur" in capsys.readouterr().err
